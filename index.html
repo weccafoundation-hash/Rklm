@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Kings Lode Mining | Gold & Multi-Mineral Mining</title>
+    <meta name="description"
+        content="Royal Kings Lode Mining is a UK-headquartered mining company focused on disciplined development and responsible operations across a multi-jurisdictional project portfolio.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* =========================================
+   ROYAL KINGS LODE MINING - GLOBAL STYLES
+   ========================================= */
+
+:root {
+    /* Color Palette */
+    --color-bg-primary: #0F0F0F;
+    /* Deep Black */
+    --color-bg-secondary: #1A1A1A;
+    /* Charcoal */
+    --color-text-primary: #FAFAFA;
+    /* Off White */
+    --color-text-muted: #A0A0A0;
+    /* Light Gray */
+    --color-accent-gold: #D4AF37;
+    /* Subtle Gold Accent */
+    --color-accent-gold-hover: #b8962c;
+    --color-border: rgba(255, 255, 255, 0.1);
+
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+
+    /* Layout */
+    --max-width: 1200px;
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset & Core Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* Typography Variables */
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--color-accent-gold);
+    color: var(--color-bg-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-gold-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border-color: var(--color-text-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    transition: var(--transition-smooth);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 1001;
+}
+
+.logo-mark {
+    font-weight: 700;
+    color: var(--color-accent-gold);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+}
+
+.logo-text {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.nav-menu {
+    display: flex;
+}
+
+.nav-list {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-link {
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    transition: var(--transition-fast);
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-text-primary);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-accent-gold);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Hamburger Menu (Mobile) */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.hamburger-menu span {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-text-primary);
+    transition: var(--transition-smooth);
+    border-radius: 2px;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    /* Offset for header */
+    background-image: url('hero-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right,
+            rgba(15, 15, 15, 0.95) 0%,
+            rgba(15, 15, 15, 0.7) 100%);
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-headline {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    color: var(--color-text-primary);
+}
+
+.hero-subtext {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN 
+   ========================================= */
+@media (max-width: 992px) {
+    .nav-list {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger-menu {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--color-bg-primary);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: var(--transition-smooth);
+        z-index: 1000;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .nav-link {
+        font-size: 1.25rem;
+    }
+
+    .logo-text {
+        display: none;
+        /* Hide full text on very small screens to save space */
+    }
+
+    .hamburger-menu.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .hamburger-menu.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger-menu.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   SECTIONS & TYPOGRAPHY
+   ========================================= */
+.section {
+    padding: 6rem 0;
+}
+
+.bg-secondary {
+    background-color: var(--color-bg-secondary);
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    color: var(--color-text-primary);
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-accent-gold);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+}
+
+.section-header .section-title {
+    margin-bottom: 0;
+}
+
+.view-all-link {
+    color: var(--color-accent-gold);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-fast);
+}
+
+.view-all-link:hover {
+    color: var(--color-text-primary);
+}
+
+/* =========================================
+   SNAPSHOT METRICS
+   ========================================= */
+.snapshot {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.snapshot-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px solid var(--color-border);
+    transition: var(--transition-smooth);
+}
+
+.snapshot-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.snapshot-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   OUR FOCUS
+   ========================================= */
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+}
+
+.focus-col {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.focus-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--color-accent-gold);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.focus-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    color: var(--color-text-primary);
+}
+
+.focus-text {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   MINERALS FOCUS
+   ========================================= */
+.minerals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.mineral-card {
+    background-color: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.mineral-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: transparent;
+    transition: var(--transition-smooth);
+}
+
+.mineral-card.placeholder {
+    opacity: 0.6;
+}
+
+.mineral-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-4px);
+}
+
+.mineral-card:hover::before {
+    background-color: var(--color-accent-gold);
+}
+
+.mineral-symbol {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--color-accent-gold);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.mineral-name {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   OPERATIONS PREVIEW
+   ========================================= */
+.operations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.operation-tile {
+    display: block;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    padding: 2.5rem 2rem;
+    transition: var(--transition-smooth);
+}
+
+.operation-tile:hover {
+    border-color: rgba(212, 175, 55, 0.5);
+    background-color: #212121;
+    transform: translateY(-4px);
+}
+
+.operation-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.meta-country {
+    color: var(--color-text-muted);
+}
+
+.meta-stage {
+    padding: 0.25rem 0.5rem;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+.meta-stage.development {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: var(--color-accent-gold);
+}
+
+.meta-stage.exploration {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-primary);
+}
+
+.meta-stage.producing {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #81C784;
+}
+
+.operation-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.operation-desc {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   ESG PREVIEW
+   ========================================= */
+.esg-content {
+    max-width: 800px;
+}
+
+.esg-text {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* =========================================
+   OPERATIONS PAGE: PAGE HERO
+   ========================================= */
+.page-hero {
+    min-height: 70vh;
+}
+
+/* =========================================
+   OPERATIONS PAGE: GLOBAL MAP
+   ========================================= */
+.map-container {
+    width: 100%;
+    height: 400px;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Simple abstract representation for the "map" placeholder */
+.map-abstract {
+    width: 80%;
+    height: 60%;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.map-dots {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-accent-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2),
+        -100px -20px 0 0 var(--color-accent-gold),
+        150px 40px 0 0 var(--color-accent-gold);
+}
+
+.map-caption {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    max-width: 800px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   OPERATIONS PAGE: PORTFOLIO GRID
+   ========================================= */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.portfolio-card {
+    background-color: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    padding: 2.5rem;
+    transition: var(--transition-smooth);
+}
+
+.portfolio-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+}
+
+.portfolio-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.p-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.p-stage {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.p-stage.development {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: var(--color-accent-gold);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.p-stage.exploration {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.p-stage.producing {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #81C784;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.p-details {
+    margin-bottom: 1.5rem;
+}
+
+.p-details li {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.p-details strong {
+    color: var(--color-text-primary);
+    font-weight: 500;
+}
+
+.p-desc {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   OPERATIONS PAGE: FRAMEWORK
+   ========================================= */
+.framework-icon {
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--color-accent-gold);
+    margin-bottom: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* =========================================
+   OPERATIONS PAGE: MINERAL PORTFOLIO MODS
+   ========================================= */
+.mineral-card.active-mineral {
+    opacity: 1;
+}
+
+.mineral-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin-top: 1rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   OPERATIONS PAGE: COMPLIANCE
+   ========================================= */
+.compliance-box {
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent-gold);
+    padding: 3rem;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.compliance-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-primary);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.compliance-content p {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.compliance-content p:last-child {
+    margin-bottom: 0;
+}
+
+.footer-note {
+    color: var(--color-accent-gold);
+    font-size: 0.8125rem;
+    margin-top: 1rem;
+    opacity: 0.8;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+    background-color: #050505;
+    padding: 5rem 0 3rem;
+    border-top: 1px solid #1A1A1A;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-brand .logo-mark {
+    margin-bottom: 1rem;
+}
+
+.footer-desc {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    max-width: 300px;
+}
+
+.footer-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-primary);
+}
+
+.footer-links ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a,
+.footer-email {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    transition: var(--transition-fast);
+}
+
+.footer-links a:hover,
+.footer-email:hover {
+    color: var(--color-text-primary);
+}
+
+.footer-contact p {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem;
+}
+
+.disclaimer {
+    color: #666;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.copyright {
+    color: #555;
+    font-size: 0.8125rem;
+}
+
+/* =========================================
+   GLOBAL TYPOGRAPHY & RESPONSIVE RULES
+   ========================================= */
+
+/* Base overrides for typography scaling */
+body {
+    font-size: 1.125rem;
+    /* 18px */
+}
+
+.hero-headline {
+    font-size: clamp(3rem, 5vw, 3.5rem);
+    /* 48-56px */
+    line-height: 1.1;
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 3vw, 2rem);
+    /* 28-32px */
+}
+
+/* Tablet / Laptop (1024px and below) */
+@media (max-width: 1024px) {
+    .section {
+        padding: 4rem 0;
+    }
+
+    .page-hero {
+        min-height: 50vh;
+    }
+
+    .hero-headline {
+        font-size: clamp(2.25rem, 4vw, 2.625rem);
+        /* 36-42px */
+    }
+
+    body {
+        font-size: 1rem;
+        /* 16px */
+    }
+
+    .map-container {
+        height: 300px;
+    }
+
+    /* Grid scaling to 2 columns */
+    .snapshot-grid,
+    .operations-grid,
+    .focus-grid,
+    .framework-grid,
+    .minerals-grid,
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .nav-list {
+        gap: 1.5rem;
+    }
+}
+
+/* Mobile (768px and below) */
+@media (max-width: 768px) {
+    body {
+        font-size: 0.9375rem;
+        /* 15px */
+    }
+
+    .hero-headline {
+        font-size: clamp(1.625rem, 5vw, 1.875rem);
+        /* 26-30px */
+    }
+
+    .hero-subtext {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        font-size: clamp(1.25rem, 4vw, 1.5rem);
+        /* 20-24px */
+    }
+
+    .page-hero {
+        padding-top: 120px;
+        min-height: 40vh;
+    }
+
+    .section {
+        padding: 3rem 0;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .map-container {
+        height: 250px;
+        width: 100%;
+        margin: 2rem 0;
+    }
+
+    .map-caption {
+        font-size: 0.9375rem;
+    }
+
+    /* Stack all grids to 1 column */
+    .snapshot-grid,
+    .operations-grid,
+    .focus-grid,
+    .framework-grid,
+    .minerals-grid,
+    .portfolio-grid,
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .portfolio-card,
+    .mineral-card {
+        padding: 1.5rem;
+    }
+
+    /* Footer stacking */
+    .footer {
+        text-align: center;
+    }
+
+    .footer-top {
+        gap: 2.5rem;
+    }
+
+    .footer-desc {
+        margin: 0 auto;
+    }
+
+    .footer-brand .logo-mark {
+        justify-content: center;
+    }
+}
+
+/* Disable Hover scaling on mobile */
+@media (hover: none) and (pointer: coarse) {
+
+    .portfolio-card:hover,
+    .mineral-card:hover,
+    .operation-tile:hover,
+    .btn-primary:hover,
+    .btn-outline:hover {
+        transform: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">RKLM</div>
+                <div class="logo-text">Royal Kings Lode Mining</div>
+            </a>
+
+            <button class="hamburger-menu" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="who-we-are.html" class="nav-link">Who We Are</a></li>
+                    <li><a href="project.html" class="nav-link">Operations & Projects</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-headline">Gold & Multi-Mineral Mining.<br>Built for Long-Term Value.</h1>
+                <p class="hero-subtext">Royal Kings Lode Mining is a UK-headquartered mining company focused on
+                    disciplined development and responsible operations across a multi-jurisdictional project portfolio.
+                </p>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary">View Operations</a>
+                    <a href="#" class="btn btn-outline">Corporate Enquiry</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Snapshot Metrics -->
+    <section class="section snapshot" id="snapshot">
+        <div class="container">
+            <div class="snapshot-grid">
+                <div class="snapshot-card">
+                    <h3 class="snapshot-label">Countries of Interest</h3>
+                </div>
+                <div class="snapshot-card">
+                    <h3 class="snapshot-label">Project Stages</h3>
+                </div>
+                <div class="snapshot-card">
+                    <h3 class="snapshot-label">Mineral Focus</h3>
+                </div>
+                <div class="snapshot-card">
+                    <h3 class="snapshot-label">Governance First</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Focus -->
+    <section class="section focus" id="who-we-are">
+        <div class="container">
+            <h2 class="section-title">Our Focus</h2>
+            <div class="focus-grid">
+                <div class="focus-col">
+                    <div class="focus-icon"></div>
+                    <h3 class="focus-title">Responsible Operations</h3>
+                    <p class="focus-text">Emphasizing rigorous operational standards that prioritize environmental
+                        stewardship and long-term sustainability across all stages of mine life.</p>
+                </div>
+                <div class="focus-col">
+                    <div class="focus-icon"></div>
+                    <h3 class="focus-title">Disciplined Development</h3>
+                    <p class="focus-text">Strategic capital allocation and methodical project advancement strictly
+                        aligned with robust technical and economic frameworks.</p>
+                </div>
+                <div class="focus-col">
+                    <div class="focus-icon"></div>
+                    <h3 class="focus-title">Compliance & Transparency</h3>
+                    <p class="focus-text">Committed to accurate reporting, rigorous regulatory compliance, and fully
+                        verified corporate communications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minerals We Work With -->
+    <section class="section minerals bg-secondary">
+        <div class="container">
+            <h2 class="section-title">Minerals Focus</h2>
+            <div class="minerals-grid">
+                <div class="mineral-card">
+                    <span class="mineral-symbol">Au</span>
+                    <h3 class="mineral-name">Gold</h3>
+                </div>
+                <div class="mineral-card placeholder">
+                    <span class="mineral-symbol">Li</span>
+                    <h3 class="mineral-name">Lithium</h3>
+                </div>
+                <div class="mineral-card placeholder">
+                    <span class="mineral-symbol">Cu</span>
+                    <h3 class="mineral-name">Copper</h3>
+                </div>
+                <div class="mineral-card placeholder">
+                    <span class="mineral-symbol">Mn</span>
+                    <h3 class="mineral-name">Manganese</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operations Preview -->
+    <section class="section operations" id="operations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Operations & Projects</h2>
+                <a href="project.html" class="view-all-link">View Full Portfolio <span>&rarr;</span></a>
+            </div>
+            <div class="operations-grid">
+                <a href="project.html" class="operation-tile">
+                    <div class="operation-meta">
+                        <span class="meta-country">United Kingdom</span>
+                        <span class="meta-stage development">Development</span>
+                    </div>
+                    <h3 class="operation-title">Example Gold Project</h3>
+                    <p class="operation-desc">Phase 2 exploration and systematic development focusing on high-potential
+                        structural targets.</p>
+                </a>
+                <a href="project.html" class="operation-tile">
+                    <div class="operation-meta">
+                        <span class="meta-country">Australia</span>
+                        <span class="meta-stage exploration">Exploration</span>
+                    </div>
+                    <h3 class="operation-title">Example Lithium Project</h3>
+                    <p class="operation-desc">Greenfield exploration program targeting hard-rock lithium deposits in
+                        proven jurisdictions.</p>
+                </a>
+                <a href="project.html" class="operation-tile">
+                    <div class="operation-meta">
+                        <span class="meta-country">Zambia</span>
+                        <span class="meta-stage producing">Producing</span>
+                    </div>
+                    <h3 class="operation-title">Example Copper Project</h3>
+                    <p class="operation-desc">Stable production profile with ongoing optimization of processing
+                        facilities and throughput.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESG Preview -->
+    <section class="section esg bg-secondary">
+        <div class="container">
+            <div class="esg-content">
+                <h2 class="section-title">Governance & Responsibility</h2>
+                <p class="esg-text">Royal Kings Lode Mining operates under the fundamental principle that zero-harm
+                    practices and mutual community benefit are non-negotiable requirements for operational success. Our
+                    environmental, social, and governance frameworks are integrated into every stage of project
+                    evaluation and operation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo-mark">RKLM</div>
+                    <p class="footer-desc">UK-headquartered mining company focused on disciplined, multi-jurisdictional
+                        operations.</p>
+                    <p class="footer-note">Royal Kings Lode Mining operates as a mineral asset platform within the
+                        broader strategic framework of Kingsteam Mining Finance Ltd.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-title">Corporate</h4>
+                    <ul>
+                        <li><a href="who-we-are.html">Who We Are</a></li>
+                        <li><a href="project.html">Operations</a></li>
+                        <li><a href="#">Governance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-title">Contact</h4>
+                    <p>London, United Kingdom</p>
+                    <a href="mailto:corporate@royalkingslodemining.com"
+                        class="footer-email">corporate@royalkingslodemining.com</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="disclaimer"><strong>Disclaimer:</strong> Royal Kings Lode Mining operates within applicable
+                    legal and regulatory frameworks. Information on this website is provided for corporate purposes and
+                    does not constitute an offer of securities or a solicitation to the public. No production volumes or
+                    proven resources are claimed without referenced technical reports.</p>
+                <div class="copyright">&copy; 2026 Royal Kings Lode Mining. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS for Mobile Menu -->
+    <script>
+        const hamburger = document.querySelector('.hamburger-menu');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
